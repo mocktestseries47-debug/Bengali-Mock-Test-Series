@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengali Test Series - WBCHSE Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SolaimanLipi', 'Kalpurush', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .timer {
+            font-size: 2.2em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 15px 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .test-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255,255,255,0.95);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .test-info div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .test-info span {
+            font-size: 1.2em;
+            color: #2980b9;
+        }
+
+        .question-container {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            min-height: 400px;
+        }
+
+        .question {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .option {
+            background: #f8f9fa;
+            margin: 12px 0;
+            padding: 18px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 1.1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .option.selected {
+            background: #2196f3;
+            color: white;
+            border: 2px solid #1976d2;
+            transform: translateX(8px);
+        }
+
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border: 2px solid #388e3c;
+        }
+
+        .option.wrong {
+            background: #f44336;
+            color: white;
+            border: 2px solid #d32f2f;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .btn-prev {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-next {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-submit {
+            background: #dc3545;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+            justify-content: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+        }
+
+        .question-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .question-number:hover {
+            transform: scale(1.1);
+            background: #e9ecef;
+        }
+
+        .question-number.answered {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .question-number.current {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+            transform: scale(1.15);
+        }
+
+        .result-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-header {
+            margin-bottom: 30px;
+        }
+
+        .result-header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .score {
+            font-size: 4em;
+            font-weight: bold;
+            color: #28a745;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .percentage {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2980b9;
+        }
+
+        .grade-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 20px 0;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .result-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .result-details h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.4em;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 1.1em;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .performance-message {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .performance-message.average {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        }
+
+        .performance-message.poor {
+            background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+        }
+
+        .start-screen {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .start-screen h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .start-screen h2 {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+        }
+
+        .start-btn {
+            background: #28a745;
+            color: white;
+            font-size: 1.3em;
+            padding: 18px 35px;
+            border-radius: 30px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #28a745;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .timer {
+                font-size: 1.8em;
+            }
+            
+            .test-info {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .question-container {
+                padding: 25px;
+                min-height: 350px;
+            }
+            
+            .question {
+                font-size: 1.1em;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1em;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 16px;
+            }
+            
+            .question-number {
+                width: 35px;
+                height: 35px;
+                font-size: 0.8em;
+            }
+            
+            .question-nav {
+                gap: 6px;
+                padding: 12px;
+            }
+
+            .score-display {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .score {
+                font-size: 3em;
+            }
+
+            .percentage {
+                font-size: 2em;
+            }
+
+            .result-details {
+                padding: 20px;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .question {
+                font-size: 1em;
+            }
+            
+            .option {
+                padding: 12px;
+                font-size: 0.95em;
+            }
+            
+            .question-number {
+                width: 32px;
+                height: 32px;
+            }
+
+            .result-header h1 {
+                font-size: 2em;
+            }
+
+            .score {
+                font-size: 2.5em;
+            }
+
+            .percentage {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Auto-submit warning */
+        .auto-submit-warning {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #dc3545;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+            display: none;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .animate-score {
+            animation: scoreAnimation 1s ease-out;
+        }
+
+        @keyframes scoreAnimation {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <h1>🎓 Bengali Test Series</h1>
+            <h2>WBCHSE Students</h2>
+            <p style="margin: 25px 0; font-size: 1.2em; color: #7f8c8d;">
+                📚 40 Questions | ⏰ 60 Minutes | 📝 MCQ Format
+            </p>
+            <div class="warning">
+                <strong>⚠️ Important Instructions:</strong><br>
+                • Answer all questions carefully<br>
+                • You can navigate between questions<br>
+                • Test will auto-submit when time ends<br>
+                • Make sure you have stable internet connection
+            </div>
+            <button class="btn start-btn" onclick="startTest()">🚀 Start Test</button>
+        </div>
+
+        <!-- Test Interface -->
+        <div id="testInterface" class="hidden">
+            <div class="header">
+                <h1>🎓 Bengali Test Series - WBCHSE</h1>
+                <div class="timer" id="timer">60:00</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="test-info">
+                <div>
+                    <span>Question</span>
+                    <strong><span id="currentQ">1</span>/40</strong>
+                </div>
+                <div>
+                    <span>Answered</span>
+                    <strong><span id="answered">0</span>/40</strong>
+                </div>
+                <div>
+                    <span>Time Left</span>
+                    <strong><span id="timeLeft">60:00</span></strong>
+                </div>
+            </div>
+
+            <div class="question-nav" id="questionNav"></div>
+
+            <div class="question-container">
+                <div class="question" id="questionText"></div>
+                <ul class="options" id="optionsList"></ul>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-prev" onclick="previousQuestion()" id="prevBtn">⬅️ Previous</button>
+                <button class="btn btn-submit" onclick="submitTest()" id="submitBtn">📝 Submit Test</button>
+                <button class="btn btn-next" onclick="nextQuestion()" id="nextBtn">Next ➡️</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="result-container">
+            <div class="result-header">
+                <h1>🎉 Test Completed!</h1>
+            </div>
+            
+            <div class="score-display">
+                <div class="score animate-score" id="finalScore">0/40</div>
+                <div class="percentage animate-score" id="percentageDisplay">0%</div>
+            </div>
+            
+            <div class="grade-badge" id="gradeBadge">-</div>
+            
+            <div class="performance-message" id="performanceMessage">
+                Loading results...
+            </div>
+            
+            <div class="result-details">
+                <h3>📊 Test Summary</h3>
+                <div class="detail-row">
+                    <span class="detail-label">📝 Total Questions:</span>
+                    <span class="detail-value" id="totalQuestions">40</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">✅ Correct Answers:</span>
+                    <span class="detail-value" id="correctAnswers">0</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">❌ Wrong Answers:</span>
+                    <span class="detail-value" id="wrongAnswers">0</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">⏰ Time Taken:</span>
+                    <span class="detail-value" id="timeTaken">00:00</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">📈 Accuracy:</span>
+                    <span class="detail-value" id="accuracy">0%</span>
+                </div>
+            </div>
+            
+            <button class="btn start-btn" onclick="restartTest()">🔄 Take Test Again</button>
+        </div>
+
+        <!-- Auto-submit Warning -->
+        <div id="autoSubmitWarning" class="auto-submit-warning">
+            <h3>⏰ Time's Up!</h3>
+            <p>Test is being submitted automatically...</p>
+        </div>
+    </div>
+
+    <script>
+        // Your actual Bengali questions from the PDF
+        const questions = [
+            {
+                question: "শ্রীযুক্ত জয়রাম মুখোপাধ্যায়ের আদিবাস –",
+                options: ["বরিশাল", "খুলনা", "যশোর", "ঢাকা"],
+                correct: 2
+            },
+            {
+                question: "আদালত অবমাননার জন্য মোক্তার মহাশয়ের জরিমানা হয়েছিল –",
+                options: ["পাঁচটাকা", "সাতটাকা", "নয়টাকা", "দশটাকা"],
+                correct: 0
+            },
+            {
+                question: "পীরগঞ্জ হইতে ফিরিবার পরদিন বিকালেই মুখোপাধ্যায় সাক্ষাৎ করিতে গেলেন –",
+                options: ["নরেশচন্দ্রের সহিত", "পরেশচন্দ্রের সহিত", "মহেশচন্দ্রের সহিত", "ভবেশচন্দ্রের সহিত"],
+                correct: 0
+            },
+            {
+                question: "কথায় বলে - ব্রহ্মবাক্য –",
+                options: ["বেদবাক্য", "নীতিবাক্য", "জ্ঞানবাক্য", "উপদেশ বাক্য"],
+                correct: 0
+            },
+            {
+                question: "বামুনহাটে মেলা হয় –",
+                options: ["কার্তিক সংক্রান্তিতে", "১লা বৈশাখে", "চৈত্র সংক্রান্তিতে", "মকর সংক্রান্তিতে"],
+                correct: 2
+            },
+            {
+                question: "'মহাভাষ্য' কার লেখা? –",
+                options: ["পতঞ্জলি", "পাণিনি", "শবরস্বামী", "শঙ্করাচার্য"],
+                correct: 0
+            },
+            {
+                question: "'বাঙ্গালা ভাষা' প্রবন্ধটির লেখক হলেন –",
+                options: ["ঈশ্বরচন্দ্র বিদ্যাসাগর", "স্বামী বিবেকানন্দ", "রামমোহন রায়", "বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],
+                correct: 1
+            },
+            {
+                question: "'বাঙ্গালা দেশের স্থানীয় ভাষা হিসেব গ্রহণযোগ্য' - কোন ভাষা? –",
+                options: ["চলিত ভাষা", "মান্য চলিত ভাষা", "কথ্য ভাষা", "কলকেতার ভাষা"],
+                correct: 3
+            },
+            {
+                question: "আবদুল করিম খাঁ জন্মেছিলেন –",
+                options: ["কলকাতা", "দিল্লি", "পাঞ্জাব", "উত্তরপ্রদেশ"],
+                correct: 3
+            },
+            {
+                question: "কবীর মানুষকে কোন পথে থাকতে বলেছিলেন? –",
+                options: ["মিথ্যার", "অহং-এর", "সত্যের", "অচেনার"],
+                correct: 2
+            },
+            {
+                question: "ভ্যান গঘের ধর্ম ছিল উন্মাদনা। তিনি ছিলেন –",
+                options: ["কবি", "সাহিত্যিক", "চিত্রশিল্পী", "সংগীত বিশারদ"],
+                correct: 2
+            },
+            {
+                question: "'পুষ্পক' কী? –",
+                options: ["অশ্ব", "ধনুক", "রথ", "দ্বীপ"],
+                correct: 2
+            },
+            {
+                question: "শ্রীজাত ধর্মের নামে দখলদারিকে বলেছেন –",
+                options: ["প্রতিষ্ঠান-বিরোধিতা", "প্রতিষ্ঠান-নিরপেক্ষতা", "প্রতিষ্ঠান-সহমর্মিতা", "প্রতিষ্ঠান-আনুগত্য"],
+                correct: 3
+            },
+            {
+                question: "'দিগ্বিজয়ের রূপকথা' এর রচয়িতা –",
+                options: ["সুনীল গঙ্গোপাধ্যায়", "শঙ্খ ঘোষ", "নবনীতা দেবসেন", "তিলোত্তমা মজুমদার"],
+                correct: 2
+            },
+            {
+                question: "পোটরাজ হচ্ছে –",
+                options: ["গাঁয়ের মোড়ল", "মারী-আই", "আনন্দ", "দামা"],
+                correct: 3
+            },
+            {
+                question: "পোটরাজ রোদে বেরোয় না, কারণ -",
+                options: ["তিনদিন হয়ে গেল", "চারদিন হয়ে গেল", "পাঁচদিন হয়ে গেল", "ছয়দিন হয়ে গেল"],
+                correct: 0
+            },
+            {
+                question: "\"যখন সময় সুবিধের না, তখন কী করতে হবে?\" –",
+                options: ["ব্যস্ত হতে হবে", "আনন্দ করতে হবে", "নিদ্রা যেতে হবে", "সঝে পার হতে হবে"],
+                correct: 3
+            },
+            {
+                question: "বর্ণনামূলক ভাষাবিজ্ঞান আলোচনা করে –",
+                options: ["ভাষার অতীত নিয়ে", "সমকালীন ভাষার গঠনরীতি নিয়ে", "ভাষার ঐক্য ও অনৈক্য নিয়ে", "ভাষার ভবিষ্যৎ নিয়ে"],
+                correct: 1
+            },
+            {
+                question: "বাগ্যন্ত্রের সাহায্যে ধ্বনির উচ্চারণ যেখানে আলোচিত হয় –",
+                options: ["ধ্বনিতত্ত্ব", "রূপতত্ত্ব", "ধ্বনিবিজ্ঞান", "শব্দার্থ পরিবর্তন"],
+                correct: 2
+            },
+            {
+                question: "বাংলা উচ্চারণে অর্ধস্বরের সংখ্যা –",
+                options: ["তিনটি", "আটটি", "চারটি", "ছয়টি"],
+                correct: 2
+            },
+            {
+                question: "'র্' ধ্বনিটি হল –",
+                options: ["কম্পিত ধ্বনি", "পার্শ্বিক ধ্বনি", "উষ্মধ্বনি", "তাড়িত ধ্বনি"],
+                correct: 0
+            },
+            {
+                question: "শব্দের অর্থ অভিন্নতা বোঝাতে ব্যবহৃত হয় –",
+                options: ["রূপতত্ত্ব", "বিপরীতার্থকতা", "সমার্থকতা", "শব্দার্থতা"],
+                correct: 2
+            },
+            {
+                question: "'দারুণ' শব্দের আদি অর্থ –",
+                options: ["অত্যন্ত", "নির্মম", "কাষ্ঠনির্মিত", "সুন্দর"],
+                correct: 2
+            },
+            {
+                question: "'উপবাস' শব্দটির বর্তমান অর্থ 'অনাহার', তার আদি অর্থ ছিল 'নিকটে বাস'। এটি শব্দার্থ পরিবর্তনের –",
+                options: ["অর্থের বিস্তার", "অর্থের সংকোচ", "অর্থের অবনতি", "অর্থের রূপান্তর"],
+                correct: 3
+            },
+            {
+                question: "'থিসরাস' শব্দটি উৎসভূমি –",
+                options: ["পর্তুগিজ", "ফারসি", "গ্রিক", "জাপানি"],
+                correct: 2
+            },
+            {
+                question: "শব্দার্থের প্রথম ভাগটি হল –",
+                options: ["নিদর্শন", "খণ্ডিত অর্থ", "সাধারণ অর্থ", "ব্যঞ্জনা অর্থ"],
+                correct: 2
+            },
+            {
+                question: "'হাফ আখড়াই' গানের প্রবর্তক –",
+                options: ["মোহন চাঁদ বসু", "নিধুবাবু", "ঈশ্বর গুপ্ত", "রসিকচন্দ্র রায়"],
+                correct: 0
+            },
+            {
+                question: "'বসু বিজ্ঞান মন্দির' প্রতিষ্ঠিত হয় –",
+                options: ["১৯১৭ খ্রিস্টাব্দ", "১৯৩২ খ্রিস্টাব্দ", "১৯৩৪ খ্রিস্টাব্দ", "১৯২৯ খ্রিস্টাব্দ"],
+                correct: 0
+            },
+            {
+                question: "যিনি ভারতের কৃষি গবেষণাকে আন্তর্জাতিক মানের করেন –",
+                options: ["নীলরতন সরকার", "জগদীশচন্দ্র বসু", "নীলরতন ধর", "অক্ষয়কুমার দত্ত"],
+                correct: 2
+            },
+            {
+                question: "নিচের খেলোয়াড়দের মধ্যে যিনি ক্রিকেটের সঙ্গে যুক্ত ছিলেন –",
+                options: ["ঝুলন গোস্বামী", "আরতি সাহা", "বুলা চৌধুরী", "জ্যোতির্ময়ী শিকদার"],
+                correct: 0
+            },
+            {
+                question: "\"সন্ধ্যার পর গৃহে ফিরিয়া... মুখোপাধ্যায় ব্যাখ্যা করিলেন\" – কোথায় বসে? –",
+                options: ["বাগানে", "বৈঠকখানায়", "শয়নকক্ষে", "আরাম কেদারায়"],
+                correct: 1
+            },
+            {
+                question: "\"যাঁরা 'লোকহিতায়' এসেছেন, তাঁরা\" কাদের কথা? –",
+                options: ["দেশে", "গ্রামে", "শহরে", "লোকহিতায়"],
+                correct: 3
+            },
+            {
+                question: "কপাটরানী, ছোটোরানী, ... – সঠিক মিল –",
+                options: ["বড়োরানী", "মেজোরানী", "দুয়োরানী", "ঠাকরানী"],
+                correct: 2
+            },
+            {
+                question: "বাক্য পুনর্নিয়াস সঠিক ক্রম –",
+                options: ["(i), (ii), (iii), (iv)", "(ii), (iv), (i), (iii)", "(iii), (i), (iv), (ii)", "(iv), (iii), (ii), (i)"],
+                correct: 1
+            },
+            {
+                question: "সত্য-মিথ্যা যাচাই: (i) সত্য, (ii) মিথ্যা, (iii) সত্য, (iv) সত্য –",
+                options: ["সব সত্য", "সব মিথ্যা", "মিশ্র উত্তর সঠিক", "কোনটিই নয়"],
+                correct: 2
+            },
+            {
+                question: "দুরপতের ছেলে সম্পর্কিত সত্য-মিথ্যার সঠিক ক্রম –",
+                options: ["সত্য, সত্য, সত্য, সত্য", "মিথ্যা, মিথ্যা, মিথ্যা, মিথ্যা", "সত্য, মিথ্যা, সত্য, মিথ্যা", "মিথ্যা, সত্য, মিথ্যা, সত্য"],
+                correct: 2
+            },
+            {
+                question: "স্তম্ভ মিল: (i)-(d), (ii)-(a), (iii)-(b), (iv)-(c) –",
+                options: ["সঠিক", "ভুল", "আংশিক সঠিক", "সম্পূর্ণ ভুল"],
+                correct: 0
+            },
+            {
+                question: "'আমি অকৃতি অধম' – সঠিক স্তম্ভ মিল –",
+                options: ["(i)-(a), (ii)-(b), (iii)-(c), (iv)-(d)", "(i)-(d), (ii)-(c), (iii)-(b), (iv)-(a)", "(i)-(b), (ii)-(a), (iii)-(d), (iv)-(c)", "(i)-(c), (ii)-(d), (iii)-(a), (iv)-(b)"],
+                correct: 1
+            },
+            {
+                question: "Assertion-Reason: A এবং R উভয়েই ঠিক এবং R, A-র সঠিক ব্যাখ্যা –",
+                options: ["সত্য", "মিথ্যা", "আংশিক সত্য", "নির্ধারণ করা যায় না"],
+                correct: 0
+            },
+            {
+                question: "জয়রামের উক্তি থেকে তার মানসিকতা –",
+                options: ["আভিজাত্যের গৌরব", "সাধারণ মানসিকতা", "হীনমন্যতা", "উদাসীনতা"],
+                correct: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let timeLeft = 3600; // 60 minutes in seconds
+        let timerInterval;
+        let testStarted = false;
+
+        function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('testInterface').classList.remove('hidden');
+            testStarted = true;
+            initializeTest();
+            startTimer();
+        }
+
+        function initializeTest() {
+            userAnswers = new Array(questions.length).fill(-1);
+            currentQuestion = 0;
+            createQuestionNavigation();
+            showQuestion();
+        }
+
+        function createQuestionNavigation() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = '';
+            for (let i = 0; i < questions.length; i++) {
+                const div = document.createElement('div');
+                div.className = 'question-number';
+                div.textContent = i + 1;
+                div.onclick = () => goToQuestion(i);
+                div.title = `Go to question ${i + 1}`;
+                nav.appendChild(div);
+            }
+            updateNavigationStatus();
+        }
+
+        function updateNavigationStatus() {
+            const navItems = document.querySelectorAll('.question-number');
+            navItems.forEach((item, index) => {
+                item.classList.remove('answered', 'current');
+                if (index === currentQuestion) {
+                    item.classList.add('current');
+                } else if (userAnswers[index] !== -1) {
+                    item.classList.add('answered');
+                }
+            });
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const answered = userAnswers.filter(answer => answer !== -1).length;
+            const percentage = (answered / questions.length) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        function showQuestion() {
+            if (currentQuestion >= questions.length) {
+                submitTest();
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            document.getElementById('questionText').innerHTML = `<strong>${currentQuestion + 1}.</strong> ${q.question}`;
+            
+            const optionsList = document.getElementById('optionsList');
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.className = 'option';
+                li.innerHTML = `<strong>${String.fromCharCode(65 + index)})</strong> ${option}`;
+                li.onclick = () => selectAnswer(index);
+                
+                if (userAnswers[currentQuestion] === index) {
+                    li.classList.add('selected');
+                }
+                
+                optionsList.appendChild(li);
+            });
+
+            // Update UI elements
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            
+            // Show/hide navigation buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Always show submit button, but make it more prominent on last question
+            submitBtn.style.display = 'inline-block';
+            
+            if (currentQuestion === 0) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'inline-block';
+            }
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.background = '#dc3545';
+                submitBtn.textContent = '🏁 Finish Test';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                submitBtn.style.background = '#6c757d';
+                submitBtn.textContent = '📝 Submit Test';
+            }
+            
+            updateNavigationStatus();
+            updateAnsweredCount();
+        }
+
+        function selectAnswer(answerIndex) {
+            userAnswers[currentQuestion] = answerIndex;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            options[answerIndex].classList.add('selected');
+            
+            updateNavigationStatus();
+            updateAnsweredCount();
+            
+            // Auto-advance to next question after selection (optional)
+            setTimeout(() => {
+                if (currentQuestion < questions.length - 1) {
+                    nextQuestion();
+                }
+            }, 800);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function goToQuestion(questionIndex) {
+            if (questionIndex >= 0 && questionIndex < questions.length) {
+                currentQuestion = questionIndex;
+                showQuestion();
+            }
+        }
+
+        function updateAnsweredCount() {
+            const answered = userAnswers.filter(answer => answer !== -1).length;
+            document.getElementById('answered').textContent = answered;
+        }
+
+        function startTimer() {
+            console.log('Timer started');
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                // Warning at 5 minutes
+                if (timeLeft === 300) {
+                    alert('⚠️ Only 5 minutes left! Please review your answers.');
+                }
+                
+                // Warning at 1 minute
+                if (timeLeft === 60) {
+                    alert('🚨 Only 1 minute left! Test will auto-submit soon.');
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showAutoSubmitWarning();
+                    setTimeout(() => {
+                        submitTest();
+                    }, 2000);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const timerElement = document.getElementById('timer');
+            const timeLeftElement = document.getElementById('timeLeft');
+            
+            if (timerElement) timerElement.textContent = timeString;
+            if (timeLeftElement) timeLeftElement.textContent = timeString;
+            
+            // Change color when time is running low
+            if (timerElement) {
+                if (timeLeft <= 300) { // 5 minutes
+                    timerElement.style.color = '#e74c3c';
+                    timerElement.style.animation = 'blink 1s infinite';
+                } else if (timeLeft <= 600) { // 10 minutes
+                    timerElement.style.color = '#f39c12';
+                } else {
+                    timerElement.style.color = '#e74c3c';
+                }
+            }
+        }
+
+        function showAutoSubmitWarning() {
+            document.getElementById('autoSubmitWarning').style.display = 'block';
+        }
+
+        function submitTest() {
+            console.log('Submit button clicked!'); // Debug log
+            
+            // Confirmation dialog (except for auto-submit)
+            if (timeLeft > 0) {
+                const unanswered = userAnswers.filter(answer => answer === -1).length;
+                if (unanswered > 0) {
+                    const confirmMsg = `You have ${unanswered} unanswered questions. Are you sure you want to submit?`;
+                    if (!confirm(confirmMsg)) {
+                        return;
+                    }
+                }
+                
+                const finalConfirm = confirm('Are you sure you want to submit the test? You cannot change answers after submission.');
+                if (!finalConfirm) {
+                    return;
+                }
+            }
+            
+            console.log('Test being submitted...'); // Debug log
+            clearInterval(timerInterval);
+            showResults();
+        }
+
+        function showResults() {
+            // Calculate results
+            let score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer !== -1 && answer === questions[index].correct) {
+                    score++;
+                }
+            });
+            
+            const totalQuestions = questions.length;
+            const wrongAnswers = totalQuestions - score;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const timeTaken = 3600 - timeLeft;
+            const timeTakenMinutes = Math.floor(timeTaken / 60);
+            const timeTakenSeconds = timeTaken % 60;
+            
+            // Hide other screens and show results
+            document.getElementById('testInterface').classList.add('hidden');
+            document.getElementById('autoSubmitWarning').style.display = 'none';
+            document.getElementById('resultScreen').classList.add('show');
+            
+            // Update result displays
+            document.getElementById('finalScore').textContent = `${score}/${totalQuestions}`;
+            document.getElementById('percentageDisplay').textContent = `${percentage}%`;
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            document.getElementById('correctAnswers').textContent = score;
+            document.getElementById('wrongAnswers').textContent = wrongAnswers;
+            document.getElementById('timeTaken').textContent = `${timeTakenMinutes.toString().padStart(2, '0')}:${timeTakenSeconds.toString().padStart(2, '0')}`;
+            document.getElementById('accuracy').textContent = `${percentage}%`;
+            
+            // Determine grade and performance message
+            let grade = "";
+            let message = "";
+            let messageClass = "";
+            
+            if (percentage >= 90) {
+                grade = "A+";
+                message = "🏆 Outstanding Performance! Excellent work!";
+                messageClass = "";
+            } else if (percentage >= 80) {
+                grade = "A";
+                message = "🌟 Excellent Work! You've done very well!";
+                messageClass = "";
+            } else if (percentage >= 70) {
+                grade = "B+";
+                message = "👏 Very Good! Keep up the good work!";
+                messageClass = "";
+            } else if (percentage >= 60) {
+                grade = "B";
+                message = "👍 Good Effort! You're on the right track!";
+                messageClass = "";
+            } else if (percentage >= 50) {
+                grade = "C";
+                message = "💪 Average Performance - Keep Practicing!";
+                messageClass = "average";
+            } else if (percentage >= 40) {
+                grade = "D";
+                message = "📚 Below Average - Need More Study!";
+                messageClass = "average";
+            } else {
+                grade = "F";
+                message = "📖 Need Significant Improvement! Don't give up!";
+                messageClass = "poor";
+            }
+            
+            document.getElementById('gradeBadge').textContent = `Grade: ${grade}`;
+            document.getElementById('performanceMessage').textContent = message;
+            document.getElementById('performanceMessage').className = `performance-message ${messageClass}`;
+            
+            // Add animation to score elements
+            setTimeout(() => {
+                document.getElementById('finalScore').classList.add('animate-score');
+                document.getElementById('percentageDisplay').classList.add('animate-score');
+            }, 300);
+        }
+
+        function restartTest() {
+            // Reset all variables
+            currentQuestion = 0;
+            userAnswers = [];
+            timeLeft = 3600;
+            testStarted = false;
+            
+            // Clear timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Reset displays
+            document.getElementById('resultScreen').classList.remove('show');
+            document.getElementById('autoSubmitWarning').style.display = 'none';
+            document.getElementById('startScreen').classList.remove('hidden');
+            
+            // Reset timer color and animation
+            const timerElement = document.getElementById('timer');
+            if (timerElement) {
+                timerElement.style.color = '#e74c3c';
+                timerElement.style.animation = '';
+                timerElement.textContent = '60:00';
+            }
+            
+            // Reset animation classes
+            document.getElementById('finalScore').classList.remove('animate-score');
+            document.getElementById('percentageDisplay').classList.remove('animate-score');
+        }
+
+        // Prevent accidental page reload/close during test
+        window.addEventListener('beforeunload', function(e) {
+            if (testStarted && timeLeft > 0) {
+                e.preventDefault();
+                e.returnValue = 'Are you sure you want to leave? Your test progress will be lost.';
+                return 'Are you sure you want to leave? Your test progress will be lost.';
+            }
+        });
+
+        // Disable right-click context menu during test
+        document.addEventListener('contextmenu', function(e) {
+            if (testStarted) {
+                e.preventDefault();
+            }
+        });
+
+        // Disable common keyboard shortcuts during test
+        document.addEventListener('keydown', function(e) {
+            if (testStarted) {
+                // Disable F12 (Developer Tools)
+                if (e.keyCode === 123) {
+                    e.preventDefault();
+                }
+                // Disable Ctrl+Shift+I (Developer Tools)
+                if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                    e.preventDefault();
+                }
+                // Disable Ctrl+U (View Source)
+                if (e.ctrlKey && e.keyCode === 85) {
+                    e.preventDefault();
+                }
+                // Allow navigation with arrow keys
+                if (e.keyCode === 37) { // Left arrow
+                    previousQuestion();
+                } else if (e.keyCode === 39) { // Right arrow
+                    nextQuestion();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
